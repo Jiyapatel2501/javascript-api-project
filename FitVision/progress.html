@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress | FitVision</title>
+
+  <!-- Fonts: Sora for headings, DM Sans for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top bar: only visible on phones and small tablets -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+    <div class="brand"><span class="brand-mark">F</span>FitVision</div>
+  </header>
+
+  <!-- Dark layer behind the mobile menu -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar navigation (same on every page) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">F</span>FitVision</div>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Dashboard</a></li>
+        <li><a class="nav-link" href="body-scan.html">Body Scan</a></li>
+        <li><a class="nav-link" href="exercises.html">Exercise Library</a></li>
+        <li><a class="nav-link" href="workout.html">Workout Tracker</a></li>
+        <li><a class="nav-link active" href="progress.html" aria-current="page">Progress</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <p class="sidebar-note">Your data is saved in this browser only.</p>
+  </aside>
+
+  <!-- Page content -->
+  <main class="main">
+
+    <div class="page-header">
+      <h1>Progress</h1>
+      <p>Saved scans, weight records and workouts. Graphs appear once you have at least 2 records.</p>
+    </div>
+
+    <div class="stat-grid" id="latestValues"></div>
+
+    <div class="two-col">
+      <section class="card" id="weightChart"></section>
+      <section class="card" id="fatChart"></section>
+      <section class="card" id="bmiChart"></section>
+      <section class="card" id="activityChart"></section>
+    </div>
+
+    <section class="card stack">
+      <h2>Log your weight</h2>
+      <form id="weightForm" class="inline-form" novalidate>
+        <div class="field">
+          <label for="newWeight">Weight (kg)</label>
+          <input type="number" id="newWeight" min="30" max="300" step="0.1">
+          <p class="field-error" id="newWeightError"></p>
+        </div>
+        <button type="submit" class="btn">Save weight</button>
+      </form>
+    </section>
+
+    <div class="stack">
+      <section class="card"><h2>Body scan records</h2><div id="scanTable"></div></section>
+      <section class="card"><h2>Weight records</h2><div id="weightTable"></div></section>
+      <section class="card"><h2>Workout history</h2><div id="historyTable"></div></section>
+      <section class="card">
+        <h2>Browser data</h2>
+        <p>All records on this page are stored in this browser only. Clearing them cannot be undone.</p>
+        <p class="spaced"><button type="button" class="btn btn-small btn-danger" data-clear-data>Clear all data</button></p>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- JavaScript: order matters. Config and helpers load before the page script -->
+  <!-- Chart.js draws the graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sampleData.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/progress.js"></script>
+</body>
+</html>

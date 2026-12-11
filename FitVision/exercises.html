@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise Library | FitVision</title>
+
+  <!-- Fonts: Sora for headings, DM Sans for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top bar: only visible on phones and small tablets -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+    <div class="brand"><span class="brand-mark">F</span>FitVision</div>
+  </header>
+
+  <!-- Dark layer behind the mobile menu -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar navigation (same on every page) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">F</span>FitVision</div>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Dashboard</a></li>
+        <li><a class="nav-link" href="body-scan.html">Body Scan</a></li>
+        <li><a class="nav-link active" href="exercises.html" aria-current="page">Exercise Library</a></li>
+        <li><a class="nav-link" href="workout.html">Workout Tracker</a></li>
+        <li><a class="nav-link" href="progress.html">Progress</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <p class="sidebar-note">Your data is saved in this browser only.</p>
+  </aside>
+
+  <!-- Page content -->
+  <main class="main">
+
+    <div class="page-header">
+      <h1>Exercise Library</h1>
+      <p>Search and filter exercises, then add the ones you like to your workout.</p>
+    </div>
+
+    <div class="search-row">
+      <input type="search" id="searchInput" placeholder="Search by exercise name" aria-label="Search by exercise name">
+      <button type="button" class="btn" id="searchButton">Search</button>
+    </div>
+
+    <div class="filter-row">
+      <select id="bodyPartSelect" aria-label="Body part"></select>
+      <select id="targetSelect" aria-label="Target muscle"></select>
+      <select id="equipmentSelect" aria-label="Equipment"></select>
+      <select id="levelSelect" aria-label="Difficulty"></select>
+      <button type="button" class="btn btn-outline" id="resetButton">Reset</button>
+    </div>
+    <p class="hint">In Live mode, the Target, Equipment and Difficulty menus fill up as exercises load.</p>
+
+    <p id="exerciseStatus" class="hint" role="status"></p>
+    <div class="exercise-grid" id="exerciseGrid"></div>
+    <div class="load-more" id="loadMoreWrap"><button type="button" class="btn btn-outline" id="loadMoreButton" hidden>Load more</button></div>
+
+    <dialog id="exerciseDialog" aria-label="Exercise details"></dialog>
+
+  </main>
+
+  <!-- JavaScript: order matters. Config and helpers load before the page script -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sampleData.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/exercises.js"></script>
+</body>
+</html>

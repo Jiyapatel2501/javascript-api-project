@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Body Scan Report | FitVision</title>
+
+  <!-- Fonts: Sora for headings, DM Sans for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top bar: only visible on phones and small tablets -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+    <div class="brand"><span class="brand-mark">F</span>FitVision</div>
+  </header>
+
+  <!-- Dark layer behind the mobile menu -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar navigation (same on every page) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><span class="brand-mark">F</span>FitVision</div>
+    <nav aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="index.html">Dashboard</a></li>
+        <li><a class="nav-link active" href="body-scan.html" aria-current="page">Body Scan</a></li>
+        <li><a class="nav-link" href="exercises.html">Exercise Library</a></li>
+        <li><a class="nav-link" href="workout.html">Workout Tracker</a></li>
+        <li><a class="nav-link" href="progress.html">Progress</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+    </nav>
+    <p class="sidebar-note">Your data is saved in this browser only.</p>
+  </aside>
+
+  <!-- Page content -->
+  <main class="main">
+
+    <div class="page-header">
+      <h1>Body Scan Report</h1>
+      <p>Estimates based on your photo and details.</p>
+    </div>
+    <div id="reportRoot"></div>
+
+  </main>
+
+  <!-- JavaScript: order matters. Config and helpers load before the page script -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/sampleData.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
