@@ -58,7 +58,12 @@ Uploaded photos are sent for analysis and are **never** saved. Only numbers (sca
 
 ## Screenshots
 
-_Add screenshots of the Dashboard, Body Scan, Report and Progress pages here._
+<img width="1920" height="1080" alt="dashboard" src="https://github.com/user-attachments/assets/95473ab7-ec56-43e3-9513-3723a546d800" />
+<img width="1920" height="1080" alt="bodyscan" src="https://github.com/user-attachments/assets/f71c3a17-b341-4055-9995-1b38555ea7a5" />
+<img width="1920" height="1080" alt="workout-tracker" src="https://github.com/user-attachments/assets/0f86021f-4008-49fc-99ca-ab93030edf8e" />
+<img width="1920" height="1080" alt="progress" src="https://github.com/user-attachments/assets/71f9eab6-37a1-430c-960d-7c9a59b9487e" />
+
+
 
 ## Credits
 
